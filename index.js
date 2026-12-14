@@ -2,7 +2,12 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 
+
 import dbConnection from "./config/dbconnection.js";
+import authRoutes from "./scr/routes/authRoutes.js";
+import customerRoutes from "./scr/routes/customerRoutes.js";
+import vendorRoutes from "./scr/routes/vendorRoutes.js";
+import adminRoutes from "./scr/routes/adminRoutes.js";
 
 // Load environment variables
 dotenv.config();
@@ -15,8 +20,10 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
 // Routes
-// app.use("/user", userRoutes);
-// app.use("/ticket", ticketRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/customer", customerRoutes);
+app.use("/api/vendor", vendorRoutes);
+app.use("/api/admin", adminRoutes);
 
 // Server start
 const PORT = process.env.PORT || 5000;
